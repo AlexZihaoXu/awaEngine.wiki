@@ -8,6 +8,6 @@
 
 - [Adding dependencies](https://github.com/AlexZihaoXu/awaEngine/wiki/Getting-Started)
 - [Creating your first awaEngine window](https://github.com/AlexZihaoXu/awaEngine/wiki/Getting-Started#create-your-first-awaengine-window)
-- Basic drawings
+- [Basic drawings](https://github.com/AlexZihaoXu/awaEngine/wiki/Getting-Started#basic-drawings)
 - Handle Inputs
 
