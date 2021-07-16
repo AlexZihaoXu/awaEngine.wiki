@@ -245,9 +245,51 @@ public void draw() {
 
 There are 2 types of inputs in awaEngine: Mouse and Keyboard.
 
+**Mouse**
+
+> To use Mouse, import `Mouse` class from `site.alex_xu.dev.frameworks.awaengine.controls.Mouse`.
+
+- To get the position of mouse, use `Mouse.position` or `Mouse.getX()` `Mouse.getY()`.
+
+- To check if the mouse button is pressed, use `Mouse.pressed(button)`. Normally, `0` is left, `1` is right and `2` is middle button.
+
+---
+
+To handle mouse event, you will have to create a `Mouse` instance, and implement those event methods you want.
+
+```java
+Mouse mouse = new Mouse() {
+    @Override
+    public void onMotion(float x, float y, float dx, float dy) {
+        System.out.println("Mouse: " + x + ", " + y);
+    }
+};
+```
+> There are 4 types of mouse events: onPress, onRelease, onMotion, onWheel.
+
+Then, register mouse as a event listener in `setup()` method:
+
+```java
+@Override
+public void setup() {
+    mouse.createListener();
+}
+```
+
+ In the end, you need to destroy the listener to prevent errors:
+
+```java
+@Override
+public void destroy() {
+    mouse.destroyListener();
+}
+```
+
+---
+
 **Keyboard**
 
-> To use Keyboard, import `Keyboard` class from `site.alex_xu.dev.frameworks.awaengine.controls.Keyboard`
+> To use Keyboard, import `Keyboard` class from `site.alex_xu.dev.frameworks.awaengine.controls.Keyboard`.
 >
 > All key indices are stored in `Keyboard.Key`
 
@@ -289,7 +331,7 @@ public void setup() {
 }
 ```
 
-And in the end, don't forget to destroy this listener in `destroy()` method since it might cause some error:
+In the end, don't forget to destroy this listener in `destroy()` method since it might cause some error:
 
 ```java
 @Override
