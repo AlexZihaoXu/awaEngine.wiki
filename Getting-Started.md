@@ -146,6 +146,22 @@ public void draw() {
 }
 ```
 
+For stroke color, use `stroke(r, g, b, a);`
+
+```java
+@Override
+public void draw() {
+    clear(255f, 255f, 255f, 255f);
+    fill(255f, 0f, 0f, 255f);
+    
+    // Set stroke color to grey.
+    // All outline colors after this call will become grey.
+    stroke(100f, 100f, 100f, 255f);
+    
+    rect(0f, 0f, 100f, 100f);
+}
+```
+
 
 
 ## Transforms
