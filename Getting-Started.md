@@ -99,6 +99,57 @@ public class HelloWorld extends Window {
 
 ## Basic drawings
 
+**Everything related to draw should be done in `draw()` function**
+
+To clear the screen, use `clear(r, g, b, a);`
+
+```java
+@Override
+public void draw() {
+    // This will clear the entire screen with white color. 
+    clear(255f, 255f, 255f, 255f); 
+}
+```
+---
+
+To draw a rectangle, just simply use `rect(x, y, w, h);`
+
+```java
+@Override
+public void draw() {
+    clear(255f, 255f, 255f, 255f);
+    
+    // This will draw a 100x100 rectangle on the top-left of the screen.
+    rect(0f, 0f, 100f, 100f);
+}
+```
+There are also some other shapes available, such as:
+
+- `circle(x, y, radius, pointCount);`
+- `polygon(float[] poses);`
+- ...
+
+---
+
+To change the fill color, use `fill(r, g, b, a);`
+
+```java
+@Override
+public void draw() {
+    clear(255f, 255f, 255f, 255f);
+    
+    // Set the filling color to red.
+    // All the draw actions later will use this color to fill shapes
+    fill(255f, 0f, 0f, 255f);
+    
+    rect(0f, 0f, 100f, 100f);
+}
+```
+
+
+
+## Transforms
+
 
 
 ## Handle Inputs
