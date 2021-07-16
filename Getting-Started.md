@@ -89,7 +89,7 @@ public class HelloWorld extends Window {
 }
 ```
 
-> **Important: **only one window can be created in awaEngine.
+> **Important:** only one window can be created in awaEngine.
 
 ## Basic drawings
 
@@ -181,7 +181,7 @@ public void draw() {
 
 ## Transforms
 
-> **Important: ** it's highly recommended to use `pushMatrix()` to save current transformation before any transform calls, and `popMatrix()` after transforms to restore the previous status. Otherwise the drawings will transform continuously.
+> **Important:** it's highly recommended to use `pushMatrix()` to save current transformation before any transform calls, and `popMatrix()` after transforms to restore the previous status. Otherwise the drawings will transform continuously.
 
 To move origin, use `translate(x, y);`
 
@@ -344,6 +344,4 @@ To receive repeated key events, add `true` parameter when create the instance:
 Keyboard keyboard = new Keyboard(true){
     ...
 ```
-
-
 
