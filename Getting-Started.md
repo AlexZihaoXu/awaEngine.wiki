@@ -69,22 +69,18 @@ import site.alex_xu.dev.frameworks.awaengine.video.Window;
 public class HelloWorld extends Window {
     @Override
     public void setup() {
-
     }
 
     @Override
     public void destroy() {
-
     }
 
     @Override
     public void draw() {
-
     }
 
     @Override
     public void update() {
-
     }
 
     public static void main(String[] args) {
