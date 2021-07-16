@@ -89,9 +89,7 @@ public class HelloWorld extends Window {
 }
 ```
 
-
-
-
+> **Important: **only one window can be created in awaEngine.
 
 ## Basic drawings
 
