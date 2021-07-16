@@ -289,7 +289,7 @@ public void destroy() {
 
 > To use Keyboard, import `Keyboard` class from `site.alex_xu.dev.frameworks.awaengine.controls.Keyboard`.
 >
-> All key indices are stored in `Keyboard.Key`
+> All key indices are defined  in `Keyboard.Key`
 
 To check whether a key is pressed or not, use `Keyboard.isKeyPressed(key)`
 
@@ -344,4 +344,3 @@ To receive repeated key events, add `true` parameter when create the instance:
 Keyboard keyboard = new Keyboard(true){
     ...
 ```
-
