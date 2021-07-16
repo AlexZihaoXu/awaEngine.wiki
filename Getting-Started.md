@@ -119,7 +119,7 @@ To draw a rectangle, just simply use `rect(x, y, w, h);`
 public void draw() {
     clear(255f, 255f, 255f, 255f);
     
-    // This will draw a 100x100 rectangle on the top-left of the screen.
+    // This will draw a 100x100 rectangle to the top-left of the screen.
     rect(0f, 0f, 100f, 100f);
 }
 ```
