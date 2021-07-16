@@ -59,7 +59,7 @@ And.. that's it! Now you can launch the window in a pretty simple way like this:
     }
 ```
 
-The entire code:
+The complete code:
 
 ```java
 package your.game;
@@ -145,6 +145,8 @@ public void draw() {
     rect(0f, 0f, 100f, 100f);
 }
 ```
+
+---
 
 For stroke color, use `stroke(r, g, b, a);`
 
