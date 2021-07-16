@@ -160,11 +160,150 @@ public void draw() {
 }
 ```
 
+---
+
+To change stroke weight, use `strokeWeight(w);`
+
+```java
+@Override
+public void draw() {
+    clear(255f, 255f, 255f, 255f);
+    fill(255f, 0f, 0f, 255f);
+    stroke(100f, 100f, 100f, 255f);
+
+    // Set stroke weight to 3.
+    // All outlines after this call will have a thickness of 3.
+    strokeWeight(3f);
+
+    rect(0f, 0f, 100f, 100f);
+}
+```
+
 
 
 ## Transforms
 
+> **Important: ** it's highly recommended to use `pushMatrix()` to save current transformation before any transform calls, and `popMatrix()` after transforms to restore the previous status. Otherwise the drawings will transform continuously.
+
+To move origin, use `translate(x, y);`
+
+```java
+@Override
+public void draw() {
+    pushMatrix(); // Save current transform status.
+    clear(255f, 255f, 255f, 255f);
+
+    // The origin will move 50 pixels right and 50 pixels down.
+    translate(50, 50);
+
+    rect(0f, 0f, 100f, 100f);
+    popMatrix(); // Restore previous tranform status.
+}
+```
+
+---
+
+To rotate, use `rotate(angle);`
+
+> **Important:** awaEngine uses <u>degrees</u> to measure angles
+
+```java
+@Override
+public void draw() {
+    pushMatrix(); // Save status
+    clear(255f, 255f, 255f, 255f);
+
+    // All drawings after this call will rotate 45 degrees.
+    rotate(45f);
+
+    rect(0f, 0f, 100f, 100f);
+    popMatrix(); // Restore status.
+}
+```
+
+---
+
+For scaling, use `scale(x, y);`
+
+```java
+@Override
+public void draw() {
+    pushMatrix(); // Save status.
+    clear(255f, 255f, 255f, 255f);
+
+    // All drawings after this call will be 2 times bigger.
+    scale(2f, 2f);
+
+    rect(0f, 0f, 100f, 100f);
+    popMatrix(); // Restore status.
+}
+```
+
 
 
 ## Handle Inputs
+
+There are 2 types of inputs in awaEngine: Mouse and Keyboard.
+
+**Keyboard**
+
+> To use Keyboard, import `Keyboard` class from `site.alex_xu.dev.frameworks.awaengine.controls.Keyboard`
+>
+> All key indices are stored in `Keyboard.Key`
+
+To check whether a key is pressed or not, use `Keyboard.isKeyPressed(key)`
+
+```java
+@Override
+public void update() {
+    if (Keyboard.isKeyPressed(Keyboard.Key.KEY_SPACE)) { // Test if space key is pressed
+        System.out.println("awa");
+    }
+}
+```
+
+Another way to handle keyboard input is to use events.
+
+To handle keyboard event, you will have to create a instance of `Keyboard`, and implement its method:
+
+```java
+Keyboard keyboard = new Keyboard() {
+    @Override
+    public void onPress(int key, boolean isRepeat, char character) {
+        System.out.println(getKeyName(key) + " is pressed.");
+    }
+
+    @Override
+    public void onRelease(int key) {
+        System.out.println(getKeyName(key) + " is released.");
+    }
+};
+```
+
+And then, in `setup()` method, register this keyboard instance as a listener:
+
+```java
+@Override
+public void setup() {
+    keyboard.createListener(); // Create the listener.
+}
+```
+
+And in the end, don't forget to destroy this listener in `destroy()` method since it might cause some error:
+
+```java
+@Override
+public void destroy() {
+    keyboard.destroyListener(); // Destroy the listener.
+}
+```
+
+To receive repeated key events, add `true` parameter when create the instance:
+
+```java
+Keyboard keyboard = new Keyboard(true){
+    ...
+```
+
+
 
